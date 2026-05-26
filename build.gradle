@@ -1,0 +1,86 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.3.2'
+	id 'io.spring.dependency-management' version '1.1.6'
+	id "org.sonarqube" version "4.3.1.3277"
+}
+
+group = 'in.lattice'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+sonar {
+	properties {
+		property "sonar.projectKey", "LatticeInnovations_Baatcheet-backend-monolithic"
+		property "sonar.organization", "latticeinnovations"
+		property "sonar.host.url", "https://sonarcloud.io"
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+	maven { url 'https://repo.spring.io/milestone' }
+}
+
+
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-web-services'
+	implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+	compileOnly 'org.projectlombok:lombok'
+	runtimeOnly 'com.mysql:mysql-connector-j'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.security:spring-security-test'
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
+	implementation 'org.springframework.boot:spring-boot-starter-security:3.2.0'
+	compileOnly 'jakarta.servlet:jakarta.servlet-api:5.0.0'
+	implementation 'javax.xml.bind:jaxb-api:2.3.1'
+	implementation 'org.glassfish.jaxb:jaxb-runtime:2.3.1'
+	implementation group: 'io.jsonwebtoken', name: 'jjwt-api', version: '0.11.5'
+	runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+	runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+
+	//flyway
+	implementation 'org.flywaydb:flyway-core:10.18.0'
+
+	//copied from user-service
+	implementation group: 'org.apache.poi', name: 'poi', version: '5.0.0'
+	implementation group: 'org.apache.poi', name: 'poi-ooxml', version: '5.0.0'
+	implementation 'org.flywaydb:flyway-mysql'
+	implementation 'org.docx4j:docx4j-core:11.5.0'
+	implementation 'org.docx4j:docx4j-ImportXHTML:11.4.8'
+	implementation 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.2'
+	implementation 'org.glassfish.jaxb:jaxb-runtime:4.0.5'
+	//dependency to use LevenshteinDistance for fuzzy logic
+	implementation 'org.apache.commons:commons-text:1.10.0'
+	//admin client dependency
+	implementation 'de.codecentric:spring-boot-admin-starter-client:3.4.1'
+	//send-grid
+	implementation 'com.sendgrid:sendgrid-java:4.10.3'
+	//twilio
+	implementation 'com.twilio.sdk:twilio:10.6.7'
+	implementation 'org.jsoup:jsoup:1.18.3'
+
+}
+
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

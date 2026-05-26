@@ -1,0 +1,1 @@
+ALTER TABLE user_submission MODIFY story_description TEXT;

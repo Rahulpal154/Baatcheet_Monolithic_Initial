@@ -1,0 +1,15 @@
+package in.lattice.baatcheet.story.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class TagDTO {
+    private Integer tagId;
+    private String tagName;
+}
